@@ -10,7 +10,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out project from GitHub'
+                echo 'Checking out code from GitHub'
                 checkout scm
             }
         }
@@ -18,28 +18,28 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo 'Installing Node dependencies'
-                sh 'npm ci'
+                bat 'npm ci'
             }
         }
 
         stage('Install Playwright Browsers') {
             steps {
                 echo 'Installing Playwright browsers'
-                sh 'npx playwright install'
+                bat 'npx playwright install'
             }
         }
 
         stage('Execute Tests') {
             steps {
-                echo 'Running Playwright tests'
-                sh 'npx playwright test'
+                echo 'Executing Playwright test cases'
+                bat 'npx playwright test'
             }
         }
     }
 
     post {
         always {
-            echo 'Publishing test reports'
+            echo 'Archiving Playwright reports'
 
             archiveArtifacts artifacts:
                 'playwright-report/**, test-results/**',
@@ -47,11 +47,11 @@ pipeline {
         }
 
         success {
-            echo 'Playwright tests passed!'
+            echo 'Playwright execution completed successfully'
         }
 
         failure {
-            echo 'Playwright tests failed!'
+            echo 'Playwright execution failed. Check console output.'
         }
     }
 }
